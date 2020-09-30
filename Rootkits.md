@@ -1,0 +1,1 @@
+Here are some notes about various Linux rootkits
