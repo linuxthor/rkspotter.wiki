@@ -67,7 +67,7 @@ static inline void do_encode(void *ptr, unsigned int len, unsigned int key)
 	}
 }
 ```
-and 'decrypt' it in order to then load the blob as a module. The idea being that key can be randomly generated and change between builds. 
+and 'decrypt' it in order to then load the blob as a module. The idea being that key can be randomly generated and change between builds. The loader returns -EINVAL after it's work it complete.  
 
 The KHOOK framework allows Reptile to avoid the typical LKM rootkit methods like overwriting entries in the syscall table and instead directly patch functions of interest in a very powerful and flexible way. 
 
