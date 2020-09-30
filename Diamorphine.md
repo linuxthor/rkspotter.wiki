@@ -22,4 +22,4 @@ Diamorphine advertises the following set of capabilities:
 
 Diamorphine has an active bug tracker/support system on it's Github project page and the lead developer m0nad appears quick to respond. 
 
-![](./images/diamorphine-bugs.png) 
+![](./images/diamorphine-bugs.png =666x666) 
