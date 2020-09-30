@@ -8,6 +8,6 @@
 
 ## Introduction
 
-Diamorphine by m0nad (Victor Ramos Mello) is an LKM based rootkit 
+Diamorphine by m0nad (Victor Ramos Mello) is an LKM based rootkit with broad version compatibility (2.6.* to 5.*) 
 
 ![](./images/diamorphine-github.png)
