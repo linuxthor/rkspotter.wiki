@@ -1,7 +1,8 @@
-##### Table of Contents   
+##### Contents   
 [Introduction](#headers)     
 [Features](#features)     
 [Community](#community)     
+[Install process](#install)    
 
 ## Introduction
 
