@@ -41,7 +41,7 @@ Here is a short YouTube video showing the configuration / install process of Rep
 
 [![Reptile install](https://img.youtube.com/vi/WY70aaEhtZw/0.jpg)](https://www.youtube.com/watch?v=WY70aaEhtZw)
 
-(It's designed to be idiot proof but they still rock up to the bug tracker having failed to install the few dependencies etc) 
+As it can be seen the whole process is straightforward and quick. Looking at the bug tracker there are some issues where users haven't installed all required dependencies etc but it should be expected to succeed in almost all cases if the (simple) instructions are followed.     
 
 ## Architecture
 
