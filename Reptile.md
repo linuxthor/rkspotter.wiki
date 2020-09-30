@@ -5,10 +5,10 @@
 [Install process](#install)    
 [Architecture](#architecture)    
 [Notes](#notes)    
-'-->[kmatryoshka](#kmatryoshka)    
-'-->[KHOOK](#khook)    
-'-->[kallsyms_on_each_symbol](#kallsyms_on_each_symbol)    
-'-->[Stealth](#stealth)    
+**--->**[kmatryoshka](#kmatryoshka)    
+**--->**[KHOOK](#khook)    
+**--->**[kallsyms_on_each_symbol](#kallsyms_on_each_symbol)    
+**--->**[Stealth](#stealth)    
 [Conclusion](#conclusion)
 
 ## Introduction
