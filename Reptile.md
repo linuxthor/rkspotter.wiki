@@ -14,9 +14,11 @@ Reptile advertises the following capabilities:
 
 ## Community
 
-Reptile is a reasonaly active open source project with multiple contributors, a wiki and an active bug tracker/ticket system:
+Reptile is a reasonably active open source project with multiple contributors, a wiki and an active bug tracker/ticket system:
 
+![Reptile tickets](./images/reptile-tickets.png)
 
+![Reptile ticket](./images/reptile-ticket2.png)
 
 ## Install process
 
