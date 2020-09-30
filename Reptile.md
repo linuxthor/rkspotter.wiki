@@ -51,6 +51,7 @@ Reptile is one of the most mature and feature complete public rootkits for Linux
 
 Like many rootkits Reptile appears to be a project written by a skilled programmer with a good understanding of Linux internals but designed to be used by those less savvy users who may view it as simply a 'black box' that makes things happen on a compromised system. With these less technical users in mind building and installing Reptile is made simple thanks to a ncurses based configuration GUI and simple instructions (essentially make/make install) The GUI allows Reptile to be configured in a number of different ways by toggling certain features on or off and by setting variables like a unique password or a custom (hidden) install path. 
 
+### kmatryoshka loader
 The kmatryoshka loader is an interesting piece of code designed to take a blob of code that has been 'encrypted' with this nugget: 
 
 ```
@@ -67,12 +68,11 @@ static inline void do_encode(void *ptr, unsigned int len, unsigned int key)
 	}
 }
 ```
-and 'decrypt' it in order to then load the blob as a module. The idea being that key can be randomly generated and change between builds. The loader returns -EINVAL after it's work it complete.  
+and 'decrypt' it in order to then directly load the blob as a module. The key can be something random that is different on each build. The loader returns -EINVAL after it's work it complete.    
 
 The KHOOK framework allows Reptile to avoid the typical LKM rootkit methods like overwriting entries in the syscall table and instead directly patch functions of interest in a very powerful and flexible way. 
 
 Here is an example of find_task_by_vpid being hooked to filter out a certain task: 
-
 ```
 KHOOK(find_task_by_vpid);
 struct task_struct *khook_find_task_by_vpid(pid_t vnr)
