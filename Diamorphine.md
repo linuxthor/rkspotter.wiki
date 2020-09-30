@@ -3,7 +3,10 @@
 [Community](#community)    
 [Install process](#install)    
 [Architecture](#architecture)    
-[Notes](#notes)    
+[Notes](#notes)     
+**-->**[sig_kill backdoor](#sig_kill)     
+**-->**[sys_call_table location](#sys_call_table)    
+**-->**[Stealth features](#stealth)   
 [Conclusion](#conclusion)    
 
 ## Introduction
