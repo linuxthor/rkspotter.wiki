@@ -4,6 +4,8 @@
 [Community](#community)     
 [Install process](#install)    
 [Architecture](#architecture)    
+[Notes](#notes)    
+[Conclusion](#conclusion)
 
 ## Introduction
 
@@ -113,3 +115,7 @@ void show(void)
 }
 ``` 
 This code shows a couple of things (and reminds me to take those mutexes more when I go poking around.. ;)) first the backing up of the list_head pointer THIS_MODULE->list.prev followed by the list_del operation - pretty standard - however there is then an unusual kfree of the module sect_attrs followed by setting it explicitly to NULL which is something I've seen in a couple of rootkits.   
+
+## Conclusion
+
+Reptile is a mature and full featured LKM rootkit with broad Linux version compatibility (something like 2.6.* all the way to 5.*) it showcases some unusual techniques (especially in using KHOOK/kmatroskya) and appears to be an ongoing development effort with a large user community.  
