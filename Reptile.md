@@ -10,5 +10,5 @@ Reptile advertises the following capabilities:
 
 Video showing the configuration / install of Reptile: 
 
-[![Reptile install(https://img.youtube.com/vi/WY70aaEhtZw/0.jpg)]](https://www.youtube.com/watch?v=WY70aaEhtZw)
+[![Reptile install](https://img.youtube.com/vi/WY70aaEhtZw/0.jpg)](https://www.youtube.com/watch?v=WY70aaEhtZw)
 
