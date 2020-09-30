@@ -2,7 +2,8 @@
 [Introduction](#headers)     
 [Features](#features)     
 [Community](#community)     
-[Install process](#install process)    
+[Install process](#install)    
+[Architecture](#architecture)    
 
 ## Introduction
 
@@ -26,7 +27,7 @@ Reptile is a reasonably active open source project with multiple contributors, a
 
 ![Reptile ticket](./images/reptile-ticket2.png)
 
-## Install process
+## Install    
 
 Here is a short YouTube video showing the configuration / install of Reptile on Ubuntu 20.04: 
 
