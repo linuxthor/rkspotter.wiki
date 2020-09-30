@@ -2,7 +2,7 @@
 [Introduction](#headers)     
 [Features](#features)     
 [Community](#community)     
-[Install process](#install)    
+[Install process](#install process)    
 
 ## Introduction
 
