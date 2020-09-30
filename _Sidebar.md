@@ -1,7 +1,7 @@
 [Home](Home)    
 [Rootkits](Rootkits)
 **LKM**    
---> [Diamorphine](Diamorphine LKM)        
---> [Reptile](Reptile LKM)    
+--> [Diamorphine LKM](Diamorphine)        
+--> [Reptile LKM](Reptile)    
 **LD_PRELOAD**    
---> [Beurk](Beurk LD_PRELOAD)    
+--> [Beurk LD_PRELOAD](Beurk)    
