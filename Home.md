@@ -1,6 +1,6 @@
 .[Rootkits](Rootkits)    
 **LKM**    
---> [Diamorphine LKM](Diamorphine)    
 --> [Reptile LKM](Reptile)    
+--> [Diamorphine LKM](Diamorphine)    
 **LD_PRELOAD**    
 --> [Beurk LD_PRELOAD](Beurk)    
