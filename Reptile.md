@@ -5,6 +5,10 @@
 [Install process](#install)    
 [Architecture](#architecture)    
 [Notes](#notes)    
+'-->[kmatryoshka](#kmatryoshka)    
+'-->[KHOOK](#khook)    
+'-->[kallsyms_on_each_symbol](#kallsyms_on_each_symbol)    
+'-->[Stealth](#stealth)
 [Conclusion](#conclusion)
 
 ## Introduction
@@ -51,7 +55,7 @@ Reptile is one of the most mature and feature complete public rootkits for Linux
 
 Like many rootkits Reptile appears to be a project written by a skilled programmer with a good understanding of Linux internals but designed to be used by those less savvy users who may view it as simply a 'black box' that makes things happen on a compromised system. With these less technical users in mind building and installing Reptile is made simple thanks to a ncurses based configuration GUI and simple instructions (essentially make/make install) The GUI allows Reptile to be configured in a number of different ways by toggling certain features on or off and by setting variables like a unique password or a custom (hidden) install path. 
 
-### kmatryoshka loader
+### kmatryoshka 
 The kmatryoshka loader is an interesting piece of code designed to take a blob of code that has been 'encrypted' with this nugget: 
 
 ```
@@ -70,6 +74,7 @@ static inline void do_encode(void *ptr, unsigned int len, unsigned int key)
 ```
 and 'decrypt' it in order to then directly load the blob as a module. The key can be something random that is different on each build. The loader returns -EINVAL after it's work it complete.    
 
+### KHOOK
 The KHOOK framework allows Reptile to avoid the typical LKM rootkit methods like overwriting entries in the syscall table and instead directly patch functions of interest in a very powerful and flexible way. 
 
 Here is an example of find_task_by_vpid being hooked to filter out a certain task: 
@@ -86,7 +91,7 @@ struct task_struct *khook_find_task_by_vpid(pid_t vnr)
         return tsk;
 }
 ```
-
+### kallsyms_on_each_symbol    
 Both KHOOK and Reptile have code to make use of kallsyms_on_each_symbol to locate some Kernel symbol. This alternative to (the more common to encounter in rootkits) kallsyms_lookup_name. kallsyms_on_each_symbol takes two arguments, the first of which is a callback function to be executed once for each symbol and the second is a ptr to some data. 
 
 ```
@@ -110,6 +115,7 @@ static inline unsigned long ksym_lookup_name(const char *name)
 ```
 (I think that code in the callback is pretty clean. Reminds me of some stuff in a book I read (I think it was '21st Century C' by Ben Klemmens ;))
 
+### Stealth    
 Reptile contains module hiding (and unhiding code) like this:
 
 ```
