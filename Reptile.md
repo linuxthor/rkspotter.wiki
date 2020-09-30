@@ -37,6 +37,8 @@ Here is a short YouTube video showing the configuration / install process of Rep
 
 [![Reptile install](https://img.youtube.com/vi/WY70aaEhtZw/0.jpg)](https://www.youtube.com/watch?v=WY70aaEhtZw)
 
+(It's designed to be idiot proof but they still rock up to the bug tracker having failed to install the few dependencies etc) 
+
 ## Architecture
 
 Reptile uses the [KHOOK framework](https://github.com/milabs/khook) for kernel function hooking and the [kmatryoshka loader](https://github.com/milabs/kmatryoshka) for 'stacked LKM loading' (both projects are by Ilya V. Matveychikov) 
