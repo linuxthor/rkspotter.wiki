@@ -11,15 +11,17 @@
 
 Reptile LKM Rootkit
 
-Reptile rootkit is an LKM based rootkit for Linux developed by f0rb1dd3n and distributed at [https://github.com/f0rb1dd3n/reptile](https://github.com/f0rb1dd3n/reptile)  
+Reptile rootkit is an LKM based rootkit for Linux developed by f0rb1dd3n and distributed at [https://github.com/f0rb1dd3n/reptile](https://github.com/f0rb1dd3n/reptile) Reptile works with with a broad range of Linux kernels (2.6.* to 5.*) and is tested against a number of popular distributions to ensure compatibility.    
 
 ![Reptile project page](./images/reptile-github.png)
 
 ## Features
 
-Reptile advertises the following capabilities:
+Reptile advertises that is has the following capability set:
 
 ![Reptile features list](./images/reptile-features.png)
+
+Reptile ships with a configuration tool so it's possible to toggle some of those features on or off or change the way they work. This makes Reptile one of the most flexible Linux rootkits available. 
 
 ## Community
 
@@ -27,11 +29,15 @@ Reptile is a reasonably active open source project with multiple contributors, a
 
 ![Reptile tickets](./images/reptile-tickets.png)
 
+Reading the bug tracker it's apparent that Reptile is being used in a variety of situations.. 
+
 ## Install    
 
 Here is a short YouTube video showing the configuration / install process of Reptile on Ubuntu 20.04: 
 
 [![Reptile install](https://img.youtube.com/vi/WY70aaEhtZw/0.jpg)](https://www.youtube.com/watch?v=WY70aaEhtZw)
+
+(It's designed to be idiot proof but they still rock up to the bug tracker having failed to install the few dependencies etc) 
 
 ## Architecture
 
@@ -43,7 +49,25 @@ Reptile is one of the most mature and feature complete public rootkits for Linux
 
 ![Reptile ticket](./images/reptile-ticket2.png)
 
-Like many rootkits Reptile appears to be a project written by a skilled programmer with a good understanding of Linux internals but designed to be used by those less savvy users who may view it as simply a 'black box' that makes things happen on a compromised system. With a nod to these less technical users building and installing Reptile is made simple thanks to a ncurses based configuration GUI and simple instructions (essentially make/make install) The GUI allows Reptile to be configured in a number of different ways by toggling certain features on or off and by setting variables like a unique password or a custom (hidden) install path. 
+Like many rootkits Reptile appears to be a project written by a skilled programmer with a good understanding of Linux internals but designed to be used by those less savvy users who may view it as simply a 'black box' that makes things happen on a compromised system. With these less technical users in mind building and installing Reptile is made simple thanks to a ncurses based configuration GUI and simple instructions (essentially make/make install) The GUI allows Reptile to be configured in a number of different ways by toggling certain features on or off and by setting variables like a unique password or a custom (hidden) install path. 
+
+The kmatryoshka loader is an interesting piece of code designed to take a blob of code that has been 'encrypted' with this nugget: 
+
+```
+static inline unsigned int custom_rol32(unsigned int val, int n)
+{
+	return ((val << n) | (val >> (32 - n)));
+}
+
+static inline void do_encode(void *ptr, unsigned int len, unsigned int key)
+{
+	while (len > sizeof(key)) {
+		*(unsigned int *)ptr ^= custom_rol32(key ^ len, (len % 13));
+		len -= sizeof(key), ptr += sizeof(key);
+	}
+}
+```
+and 'decrypt' it in order to then load the blob as a module. The idea being that key can be randomly generated and change between builds. 
 
 The KHOOK framework allows Reptile to avoid the typical LKM rootkit methods like overwriting entries in the syscall table and instead directly patch functions of interest in a very powerful and flexible way. 
 

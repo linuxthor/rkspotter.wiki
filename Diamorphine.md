@@ -17,3 +17,9 @@ Diamorphine by m0nad (Victor Ramos Mello) is a Linux LKM based rootkit with broa
 Diamorphine advertises the following set of capabilities: 
 
 ![](./images/diamorphine-features.png)
+
+## Community
+
+Diamorphine has an active bug tracker/support system on it's Github project page and the lead developer m0nad appears quick to respond. 
+
+![](./images/diamorphine-bugs.png) 
