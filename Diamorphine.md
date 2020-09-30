@@ -23,3 +23,7 @@ Diamorphine advertises the following set of capabilities:
 Diamorphine has an active bug tracker/support system on it's Github project page and the lead developer m0nad appears quick to respond. 
 
 ![Bug](./images/diamorphine-bugs.png) 
+
+## Install
+
+The install process is simply making an LKM and inserting it into the kernel. No special configuration tool or installer is provided which is to be expected as Diamorphine has less features than e.g [Reptile](./Reptile)
