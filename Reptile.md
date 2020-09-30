@@ -15,7 +15,7 @@
 
 Reptile LKM Rootkit
 
-Reptile rootkit is an LKM based rootkit for Linux developed by f0rb1dd3n and distributed at [https://github.com/f0rb1dd3n/reptile](https://github.com/f0rb1dd3n/reptile) Reptile works with with a broad range of Linux kernels (2.6.* to 5.*) and is tested against a number of popular distributions to ensure compatibility.    
+Reptile rootkit is an LKM based rootkit for Linux developed by f0rb1dd3n (Ighor Augusto) and distributed at [https://github.com/f0rb1dd3n/reptile](https://github.com/f0rb1dd3n/reptile) Reptile works with with a broad range of Linux kernels (2.6.* to 5.*) and is tested against a number of popular distributions to ensure compatibility.    
 
 ![Reptile project page](./images/reptile-github.png)
 
