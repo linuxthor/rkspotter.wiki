@@ -28,4 +28,4 @@ Here is a short YouTube video showing the configuration / install of Reptile on 
 
 ## Architecture
 
-Reptile uses the ![KHOOK framework](https://github.com/milabs/khook) for kernel function hooking and the ![kkmatryoshka loader](https://github.com/milabs/kmatryoshka/) for 'stacked LKM loading' (both projects are by Ilya V. Matveychikov) 
+Reptile uses the [KHOOK framework](https://github.com/milabs/khook) for kernel function hooking and the [kkmatryoshka loader](https://github.com/milabs/kmatryoshka) for 'stacked LKM loading' (both projects are by Ilya V. Matveychikov) 
