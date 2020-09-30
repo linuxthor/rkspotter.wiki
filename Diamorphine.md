@@ -129,3 +129,7 @@ module_hide(void)
 	module_hidden = 1;
 }
 ```    
+
+## Conclusion
+
+Diamorphine is a simple, self-contained LKM rootkit with broad version compatibility. Diamorphine makes a good resource for study of LKM rootkits as all the code is clearly laid out in one file.     
