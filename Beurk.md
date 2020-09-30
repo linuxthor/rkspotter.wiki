@@ -8,7 +8,7 @@
 
 ## Introduction    
 
-The BEURK (a recursive acronym for "BEURK Experimental Unix Root Kit") is an LD_PRELOAD rootkit by unix-thrust distributed at [https://github.com/unix-thrust/beurk](https://github.com/unix-thrust/beurk) described by the developers as "..userland preload rootkit for GNU/Linux, heavily focused around anti-debugging and anti-detection.."
+The BEURK (a recursive acronym for "BEURK Experimental Unix Root Kit") is an LD_PRELOAD rootkit by unix-thrust distributed at [https://github.com/unix-thrust/beurk](https://github.com/unix-thrust/beurk) Beurk is described by the developers as "..userland preload rootkit for GNU/Linux, heavily focused around anti-debugging and anti-detection.."
 
 ## Features    
 
