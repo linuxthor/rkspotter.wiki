@@ -1,3 +1,12 @@
+##### Contents   
+[Introduction](#headers)     
+[Features](#features)     
+[Community](#community)     
+[Install process](#install)    
+[Architecture](#architecture)    
+[Notes](#notes)    
+[Conclusion](#conclusion)
+
 ## Introduction
 
 Reptile LKM Rootkit
@@ -18,14 +27,95 @@ Reptile is a reasonably active open source project with multiple contributors, a
 
 ![Reptile tickets](./images/reptile-tickets.png)
 
-![Reptile ticket](./images/reptile-ticket2.png)
+## Install    
 
-## Install process
-
-Here is a short YouTube video showing the configuration / install of Reptile on Ubuntu 20.04: 
+Here is a short YouTube video showing the configuration / install process of Reptile on Ubuntu 20.04: 
 
 [![Reptile install](https://img.youtube.com/vi/WY70aaEhtZw/0.jpg)](https://www.youtube.com/watch?v=WY70aaEhtZw)
 
 ## Architecture
 
-Reptile uses the ![KHOOK framework](https://github.com/milabs/khook) for kernel function hooking and the ![kkmatryoshka loader](https://github.com/milabs/kmatryoshka/) for 'stacked LKM loading' (both projects are by Ilya V. Matveychikov) 
+Reptile uses the [KHOOK framework](https://github.com/milabs/khook) for kernel function hooking and the [kmatryoshka loader](https://github.com/milabs/kmatryoshka) for 'stacked LKM loading' (both projects are by Ilya V. Matveychikov) 
+
+## Notes    
+
+Reptile is one of the most mature and feature complete public rootkits for Linux. Reptile has been tested across multiple different Linux distributions and the lead developer (f0rb1dd3n) responds promptly to bug reports where any incompatibility is mentioned:  
+
+![Reptile ticket](./images/reptile-ticket2.png)
+
+Like many rootkits Reptile appears to be a project written by a skilled programmer with a good understanding of Linux internals but designed to be used by those less savvy users who may view it as simply a 'black box' that makes things happen on a compromised system. With a nod to these less technical users building and installing Reptile is made simple thanks to a ncurses based configuration GUI and simple instructions (essentially make/make install) The GUI allows Reptile to be configured in a number of different ways by toggling certain features on or off and by setting variables like a unique password or a custom (hidden) install path. 
+
+The KHOOK framework allows Reptile to avoid the typical LKM rootkit methods like overwriting entries in the syscall table and instead directly patch functions of interest in a very powerful and flexible way. 
+
+Here is an example of find_task_by_vpid being hooked to filter out a certain task: 
+
+```
+KHOOK(find_task_by_vpid);
+struct task_struct *khook_find_task_by_vpid(pid_t vnr)
+{
+        struct task_struct *tsk = NULL;
+
+        tsk = KHOOK_ORIGIN(find_task_by_vpid, vnr);
+        if (tsk && is_task_invisible(tsk) && !is_task_invisible(current))
+                tsk = NULL;
+
+        return tsk;
+}
+```
+
+Both KHOOK and Reptile have code to make use of kallsyms_on_each_symbol to locate some Kernel symbol. This alternative to (the more common to encounter in rootkits) kallsyms_lookup_name. kallsyms_on_each_symbol takes two arguments, the first of which is a callback function to be executed once for each symbol and the second is a ptr to some data. 
+
+```
+static int ksym_lookup_cb(unsigned long data[], const char *name, void *module,
+                          unsigned long addr)
+{
+        int i = 0;
+        while (!module && (((const char *)data[0]))[i] == name[i]) {          
+                if (!name[i++])
+                        return !!(data[1] = addr);
+        }
+        return 0;
+}
+
+static inline unsigned long ksym_lookup_name(const char *name)
+{
+        unsigned long data[2] = {(unsigned long)name, 0};
+        kallsyms_on_each_symbol((void *)ksym_lookup_cb, data);
+        return data[1];
+}
+```
+(I think that code in the callback is pretty clean. Reminds me of some stuff in a book I read (I think it was '21st Century C' by Ben Klemmens ;))
+
+Reptile contains module hiding (and unhiding code) like this:
+
+```
+static struct list_head *mod_list;
+
+void hide(void)
+{
+        while (!mutex_trylock(&module_mutex))
+                cpu_relax();
+        mod_list = THIS_MODULE->list.prev;
+        list_del(&THIS_MODULE->list);
+        kfree(THIS_MODULE->sect_attrs);
+        THIS_MODULE->sect_attrs = NULL;
+        mutex_unlock(&module_mutex);
+        
+        hide_m = 1;
+}
+
+void show(void)
+{
+        while (!mutex_trylock(&module_mutex))
+                cpu_relax();
+        list_add(&THIS_MODULE->list, mod_list);
+        mutex_unlock(&module_mutex);
+        
+        hide_m = 0;
+}
+``` 
+This code shows a couple of things (and reminds me to take those mutexes more when I go poking around.. ;)) first the backing up of the list_head pointer THIS_MODULE->list.prev followed by the list_del operation - pretty standard - however there is then an unusual kfree of the module sect_attrs followed by setting it explicitly to NULL which is something I've seen in a couple of rootkits.   
+
+## Conclusion
+
+Reptile is a mature and full featured LKM rootkit with broad Linux version compatibility (something like 2.6.* all the way to 5.*) it showcases some unusual techniques (especially in using KHOOK/kmatroskya) and appears to be an ongoing development effort with a large user community.  
