@@ -8,7 +8,7 @@
 '-->[kmatryoshka](#kmatryoshka)    
 '-->[KHOOK](#khook)    
 '-->[kallsyms_on_each_symbol](#kallsyms_on_each_symbol)    
-'-->[Stealth](#stealth)
+'-->[Stealth](#stealth)    
 [Conclusion](#conclusion)
 
 ## Introduction
