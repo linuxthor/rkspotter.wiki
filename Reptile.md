@@ -8,7 +8,8 @@ Reptile advertises the following capabilities:
 
 ![Reptile features list](./images/reptile-features.png)
 
-YouTube video showing the configuration / install of Reptile: 
+Here is a short YouTube video showing the configuration / install of Reptile on Ubuntu 20.04: 
 
 [![Reptile install](https://img.youtube.com/vi/WY70aaEhtZw/0.jpg)](https://www.youtube.com/watch?v=WY70aaEhtZw)
 
+Reptile uses the ![KHOOK framework](https://github.com/milabs/khook) for kernel function hooking and the ![kkmatryoshka loader](https://github.com/milabs/kmatryoshka/) for 'stacked LKM loading' (both projects are by Ilya V. Matveychikov)
