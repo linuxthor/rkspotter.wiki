@@ -8,7 +8,7 @@
 **--->** [Stealth](#stealth)    
 **--->** [Hooking](#hooking)    
 **--->** [cr0 manipuation](#cr0-write-protect-manipulation)    
-**--->** [Privilege Escalation](#Privilege)    
+**--->** [Privilege Escalation](#privilege-escalation)    
 [Conclusion](#conclusion)    
 
 ## Introduction    
