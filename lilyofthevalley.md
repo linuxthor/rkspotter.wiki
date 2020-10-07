@@ -4,7 +4,7 @@
 [Community](#community)    
 [Install process](#install)    
 [Architecture](#architecture)    
-[Notes]
+[Notes](#notes)    
 **--->** [Stealth](#stealth)    
 **--->** [Hooking](#hooking)    
 **--->** [cr0 manipuation](#cr0)    
