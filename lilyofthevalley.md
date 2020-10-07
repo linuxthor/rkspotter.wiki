@@ -34,6 +34,8 @@ lilyofthevalley appears to be a proof of concept tool without much change in thr
 
 ## Install    
 
+TODO    
+
 ## Architecture    
 
 lilyofthevalley is a fairly traditional LKM rootkit which distinguishes itself from many other rootkits by exposing a (hidden by the rootkit) interface at /proc/lilyofthevalleyr00tkit:    
