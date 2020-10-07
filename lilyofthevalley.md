@@ -7,7 +7,7 @@
 [Notes](#notes)    
 **--->** [Stealth](#stealth)    
 **--->** [Hooking](#hooking)    
-**--->** [cr0 manipuation](#cr0)    
+**--->** [cr0 manipuation](#cr0-write-protect-manipulation)    
 **--->** [Privilege Escalation](#Privilege)    
 [Conclusion](#conclusion)    
 
