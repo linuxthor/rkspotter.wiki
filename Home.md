@@ -5,6 +5,7 @@
 --> [lilyofthevalley LKM](lilyofthevalley)    
 --> [puszek-rootkit LKM](puszek-rootkit)    
 --> [rkduck LKM](rkduck)    
+--> [Suterusu LKM](Suterusu)    
 --> [Sutekh LKM](Sutekh)    
 **LD_PRELOAD**    
 --> [Beurk LD_PRELOAD](Beurk)    
