@@ -1,12 +1,14 @@
 [Home](Home)   
 [Techniques](Techniques)    
-**LKM**    
---> [Module Hiding](modhide)    
---> [cr0 modification](cr0)    
---> [sys_call_table patching](sctpatch)    
---> [Chain loading](chainload)    
---> [Function hooking](funchook)    
---> [Hidden network traffic](nettraf)    
+**LKM**     
+--> [Module Hiding](modhide)                      
+--> [cr0 modification](cr0)            
+--> [sys_call_table patching](sctpatch)              
+--> [kallsyms](kallsyms)          
+--> [Chain loading](chainload)        
+--> [Function hooking](funchook)          
+--> [Hidden network traffic](nettraf)             
+--> [binfmt handler](binfmt)          
 
 [Rootkits](Rootkits)    
 **LKM**    

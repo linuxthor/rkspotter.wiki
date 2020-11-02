@@ -3,6 +3,7 @@
 --> [Module Hiding](modhide)    
 --> [cr0 modification](cr0)   
 --> [sys_call_table patching](sctpatch)    
+--> [kallsyms](kallsyms)     
 --> [Chain loading](chainload)    
 --> [Function hooking](funchook)         
 --> [Hidden network traffic](nettraf)     
