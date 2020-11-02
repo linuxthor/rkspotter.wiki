@@ -10,4 +10,4 @@ See [kmatryohshka](https://github.com/milabs/kmatryoshka) for a full example.
 
 ### Detection    
 
-In the case of [kmatryoshka](https://github.com/milabs/kmatryoshka) it calls do_init_module with the decoded second stage so a kprobe there will catch it but this technique is more versatile.     
+In the case of [kmatryoshka](https://github.com/milabs/kmatryoshka) it calls do_init_module with the decoded second stage so a kprobe there will catch it but this technique is more versatile and further thought should be given.     
