@@ -1,4 +1,4 @@
-[Techniques](Techniques)
+[Techniques](Techniques)    
 **LKM**    
 --> [Module Hiding](modhide)    
 --> [cr0 modification](cr0)   
