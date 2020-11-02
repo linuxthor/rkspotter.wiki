@@ -4,7 +4,7 @@ In order to write to a location that should not be writable (e.g sys_call_table,
 
 Rootkits have switched to using inline assembly to modify cr0 WP as a workaround to the 'pinning'           
 
-### Examples    
+### Example    
 
 ```
 #if LINUX_VERSION_CODE > KERNEL_VERSION(4, 16, 0)
