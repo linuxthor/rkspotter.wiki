@@ -5,7 +5,8 @@
 --> [sys_call_table patching](sctpatch)    
 --> [Chain loading](chainload)    
 --> [Function hooking](funchook)         
---> [Hidden network traffic](nettraf)    
+--> [Hidden network traffic](nettraf) 
+--> [binfmt handler](binfmt)       
     
 [Rootkits](Rootkits)    
 **LKM**    
