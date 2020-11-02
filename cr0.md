@@ -2,7 +2,7 @@
 
 In order to write to a location that should not be writable (e.g sys_call_table, some function etc) a malicious LKM may manipulate the cr0 WR bit (write protect - bit 16 of cr0) This was possible until kernel 4.16.0 by calling write_cr0 but the concept of cr0 'pinning' was introduced then (important to note it wasn't exactly to stop the case of a malicious LKM..)     
 
-Rootkits, if they weren't already, switched to using inline assembly to modify cr0 WP as a workaround to the 'pinning'           
+Rootkits have switched to using inline assembly to modify cr0 WP as a workaround to the 'pinning'           
 
 ### Examples    
 
