@@ -4,6 +4,8 @@ The [puszek-rootkit](https://github.com/Eterna1/puszek-rootkit) by Eterna1 is an
 
 ## Community    
 
+TODO    
+
 ## Install    
 
 TODO
