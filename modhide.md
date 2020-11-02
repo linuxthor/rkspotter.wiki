@@ -25,14 +25,14 @@ Iterate through all modules checking integrity.
 e.g:
 
 ```
-if(mahjool->list.next == mahjool->list.prev)
+if(foundmod->list.next == foundmod->list.prev)
 {
     // warn
 }
 ```
 
 ```
-if((mahjool->list.next == LIST_POISON1) || (mahjool->list.prev == LIST_POISON2)) 
+if((foundmod->list.next == LIST_POISON1) || (foundmod->list.prev == LIST_POISON2)) 
 {
     // found
 }
