@@ -34,7 +34,7 @@ if(foundmod->list.next == foundmod->list.prev)
 ```
 if((foundmod->list.next == LIST_POISON1) || (foundmod->list.prev == LIST_POISON2)) 
 {
-    // found
+    // warn    
 }
 ```
 
