@@ -1,0 +1,1 @@
+Here is discussion of various rootkit techniques and detection techniques.     
