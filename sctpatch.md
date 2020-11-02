@@ -4,6 +4,8 @@ In order to 'hook' a system call a popular method is to overwrite it's entry in 
 
 Modification of the sys_call_table on modern systems requires knowledge of it's [location](kallsyms) and by being able to write to it (this may involve [cr0 WP bit modification](cr0))    
 
+This technique has been used in one form or another for about 20 years..    
+
 ### Example    
 
 ```
