@@ -6,6 +6,8 @@ The [puszek-rootkit](https://github.com/Eterna1/puszek-rootkit) by Eterna1 is an
 
 ## Install    
 
+TODO
+
 ## Features    
 
 - Hide files that ends with configured suffix.     
