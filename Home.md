@@ -1,3 +1,12 @@
+[Techniques](Techniques)
+**LKM**    
+--> [Module Hiding](modhide)    
+--> [cr0 modification](cr0)   
+--> [sys_call_table patching](sctpatch)    
+--> [Chain loading](chainload)    
+--> [Function hooking](funchook)         
+--> [Hidden network traffic](nettraf)    
+    
 [Rootkits](Rootkits)    
 **LKM**    
 --> [Reptile LKM](Reptile)    
